@@ -6,9 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="google" content="notranslate">
 <title>AdGo - Global Advertising Marketplace</title>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f5f8ff;color:#17233b}
@@ -18,8 +16,10 @@ nav{display:flex;gap:15px;flex-wrap:wrap}
 a{color:#1264d8;text-decoration:none;font-weight:bold}
 button{background:#1264d8;color:white;border:0;padding:12px 18px;border-radius:8px;font-weight:bold;cursor:pointer}
 button:hover{background:#084ca9}
+button:disabled{opacity:.55;cursor:not-allowed}
 .secondary{background:#e7efff;color:#1264d8}
 .danger{background:#c62828}
+.success{background:#16834b}
 main{max-width:1100px;margin:auto;padding:22px}
 .hero{background:linear-gradient(120deg,#0754c7,#43a4ff);color:white;padding:45px 25px;border-radius:18px;text-align:center;margin:15px 0 25px}
 .hero h1{font-size:38px;margin:0 0 12px}
@@ -38,6 +38,12 @@ label{font-weight:bold;font-size:14px}
 .muted{color:#65748b;font-size:13px}
 .tag{display:inline-block;background:#e6f0ff;color:#145bb2;padding:5px 9px;border-radius:20px;font-size:12px;font-weight:bold}
 .item{padding:14px;border:1px solid #e1e9f5;border-radius:10px;margin:10px 0;overflow-wrap:anywhere}
+.plan{border:2px solid #dce7f8;border-radius:13px;padding:17px;background:#fff}
+.plan.selected{border-color:#1264d8;background:#f0f6ff}
+.plan h3{margin:5px 0;color:#155bb5}
+.price{font-size:27px;font-weight:900;color:#16834b}
+.plan button{width:100%;margin-top:10px}
+.notice{background:#fff8e5;border:1px solid #f2d58b;padding:12px;border-radius:9px;color:#765500}
 footer{text-align:center;padding:28px;color:#66758c}
 hr{border:0;border-top:1px solid #e4eaf3;margin:20px 0}
 @media(max-width:600px){
@@ -46,7 +52,6 @@ main{padding:14px}
 }
 </style>
 </head>
-
 <body>
 
 <header>
@@ -54,6 +59,7 @@ main{padding:14px}
 <nav>
 <a href="#home">Home</a>
 <a href="#advertisements">Explore Ads</a>
+<a href="#plans">Advertising Plans</a>
 <a href="#advertise">Advertise With Us</a>
 <a href="#account">Account</a>
 </nav>
@@ -65,7 +71,7 @@ main{padding:14px}
 <section id="home" class="hero">
 <h1>Advertise. Connect. Grow.</h1>
 <p>Discover brands, products and services from around the world.</p>
-<button onclick="document.getElementById('advertise').scrollIntoView({behavior:'smooth'})">Advertise With AdGo</button>
+<button onclick="document.getElementById('plans').scrollIntoView({behavior:'smooth'})">View Advertising Plans</button>
 </section>
 
 <section id="advertisements" class="section">
@@ -88,6 +94,41 @@ main{padding:14px}
 </div>
 </section>
 
+<section id="plans" class="section">
+<h2>AdGo Advertising Plans</h2>
+<p>Choose a promotion plan for your advertisement.</p>
+<div class="grid">
+<div class="plan">
+<h3>Local Promotion</h3>
+<div class="price">₹499</div>
+<p>7 Days promotion</p>
+<p class="muted">Promote your business to a local audience.</p>
+<button onclick="choosePlan('local')">Choose Plan</button>
+</div>
+<div class="plan">
+<h3>India Promotion</h3>
+<div class="price">₹1,299</div>
+<p>15 Days promotion</p>
+<p class="muted">Promote your business across India.</p>
+<button onclick="choosePlan('india')">Choose Plan</button>
+</div>
+<div class="plan">
+<h3>International Promotion</h3>
+<div class="price">₹2,199</div>
+<p>21 Days promotion</p>
+<p class="muted">Promote your business internationally.</p>
+<button onclick="choosePlan('international')">Choose Plan</button>
+</div>
+<div class="plan">
+<h3>Featured Advertisement</h3>
+<div class="price">₹2,999</div>
+<p>27 Days promotion</p>
+<p class="muted">Premium featured advertising placement.</p>
+<button onclick="choosePlan('featured')">Choose Plan</button>
+</div>
+</div>
+</section>
+
 <section id="advertise" class="section">
 <h2>Advertise With AdGo</h2>
 <p>Promote your company, product or service to a wider audience.</p>
@@ -96,14 +137,10 @@ main{padding:14px}
 
 <section id="resetArea" class="section hidden">
 <h2>Reset Your Password</h2>
-<p>Create a new password for your AdGo account.</p>
-
 <label>New Password</label>
-<input id="newPassword" type="password" minlength="6" placeholder="Enter new password">
-
+<input id="newPassword" type="password" minlength="6">
 <label>Confirm New Password</label>
-<input id="confirmPassword" type="password" minlength="6" placeholder="Confirm new password">
-
+<input id="confirmPassword" type="password" minlength="6">
 <button onclick="updatePassword()">Update Password</button>
 <p id="resetMessage" class="muted"></p>
 </section>
@@ -113,18 +150,14 @@ main{padding:14px}
 
 <div id="authArea">
 <p class="muted">Create an account or log in to submit your advertisement.</p>
-
 <label>Email</label>
 <input id="email" type="email" placeholder="Your email address">
-
 <label>Password</label>
 <input id="password" type="password" placeholder="Password (minimum 6 characters)">
-
 <div class="grid">
 <button onclick="signup()">Create Account</button>
 <button class="secondary" onclick="login()">Login</button>
 </div>
-
 <button class="secondary" onclick="forgotPassword()">Forgot Password?</button>
 <p id="authMessage" class="muted"></p>
 </div>
@@ -133,8 +166,19 @@ main{padding:14px}
 <p id="welcome"></p>
 <span class="tag" id="roleTag">Advertiser</span>
 
+<div id="advertiserArea">
 <hr>
 <h3>Submit an Advertisement</h3>
+
+<label>Advertising Plan</label>
+<select id="planCode" onchange="showPlanPrice()">
+<option value="">Select a plan</option>
+<option value="local">Local Promotion — ₹499 / 7 Days</option>
+<option value="india">India Promotion — ₹1,299 / 15 Days</option>
+<option value="international">International Promotion — ₹2,199 / 21 Days</option>
+<option value="featured">Featured Advertisement — ₹2,999 / 27 Days</option>
+</select>
+<p id="planPriceDisplay" class="muted">Choose a plan to see its price.</p>
 
 <label>Company / Business Name</label>
 <input id="company" placeholder="Company name">
@@ -176,13 +220,19 @@ main{padding:14px}
 
 <hr>
 <h3>Submit Payment Details</h3>
-<p class="muted">Contact the AdGo administrator for current prices and payment instructions. Never share your UPI PIN or OTP.</p>
+<div class="notice">
+Choose your advertisement below. The payment amount will be filled from its saved plan. Pay only the displayed amount. Never share your UPI PIN or OTP.
+</div>
 
-<label>Advertisement ID</label>
-<input id="paymentAdId" placeholder="Paste your advertisement ID">
+<label>Advertisement</label>
+<select id="paymentAdId" onchange="loadPaymentPlan()">
+<option value="">Select your advertisement</option>
+</select>
 
-<label>Amount paid (INR)</label>
-<input id="paymentAmount" type="number" min="1" placeholder="Amount">
+<p id="paymentPlanInfo" class="muted"></p>
+
+<label>Amount to pay (INR)</label>
+<input id="paymentAmount" type="number" readonly placeholder="Select an advertisement first">
 
 <label>Payment method</label>
 <select id="paymentMethod">
@@ -196,11 +246,12 @@ main{padding:14px}
 <button onclick="submitPayment()">Submit Payment Details</button>
 <p id="paymentMessage" class="muted"></p>
 </div>
+</div>
 </section>
 
 <section id="adminArea" class="section hidden">
 <h2>AdGo Admin Dashboard</h2>
-<p class="muted">Review advertisements and verify payments after checking the actual funds received.</p>
+<p class="muted">Review advertisements and verify payments only after checking actual funds received.</p>
 
 <h3>Advertisement Requests</h3>
 <div id="adminAds">Loading...</div>
@@ -222,13 +273,17 @@ Advertise. Connect. Grow.<br>
 </footer>
 
 <script>
-
 const SUPABASE_URL="https://xdbyihcawhzrcckawoyl.supabase.co";
 const SUPABASE_KEY="sb_publishable_Doo-ZbyGXFK-_wPWrAt4AA_2Y-teqUq";
-
 const ADGO_SITE_URL="https://trinathdev.github.io/adgo/";
-
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+const PLANS={
+local:{name:"Local Promotion",price:499,days:7},
+india:{name:"India Promotion",price:1299,days:15},
+international:{name:"International Promotion",price:2199,days:21},
+featured:{name:"Featured Advertisement",price:2999,days:27}
+};
 
 let currentUser=null;
 let isAdmin=false;
@@ -237,25 +292,37 @@ let recoveryMode=false;
 function msg(id,text){
 document.getElementById(id).textContent=text;
 }
-
 function safe(v){
 return String(v??"").replace(/[&<>"']/g,c=>({
-"&":"&amp;",
-"<":"&lt;",
-">":"&gt;",
-'"':"&quot;",
-"'":"&#39;"
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
 }[c]));
 }
-
 function validUrl(v){
 if(!v)return true;
 try{
-let u=new URL(v);
+const u=new URL(v);
 return u.protocol==="https:"||u.protocol==="http:";
-}catch(e){
-return false;
+}catch(e){return false;}
 }
+function money(n){
+return "₹"+Number(n).toLocaleString("en-IN");
+}
+
+function choosePlan(code){
+document.getElementById("planCode").value=code;
+showPlanPrice();
+document.getElementById("advertise").scrollIntoView({behavior:"smooth"});
+if(!currentUser){
+document.getElementById("account").scrollIntoView({behavior:"smooth"});
+msg("authMessage","Please log in or create an account to submit your advertisement.");
+}else{
+document.getElementById("account").scrollIntoView({behavior:"smooth"});
+}
+}
+function showPlanPrice(){
+const code=document.getElementById("planCode").value;
+const p=PLANS[code];
+msg("planPriceDisplay",p?`${p.name}: ${money(p.price)} for ${p.days} days.`:"Choose a plan to see its price.");
 }
 
 function showResetForm(){
@@ -265,324 +332,230 @@ document.getElementById("account").classList.add("hidden");
 document.getElementById("home").classList.add("hidden");
 document.getElementById("advertisements").classList.add("hidden");
 document.getElementById("advertise").classList.add("hidden");
+document.getElementById("plans").classList.add("hidden");
 document.getElementById("resetArea").scrollIntoView({behavior:"smooth"});
 }
 
 async function updatePassword(){
-
 const p=document.getElementById("newPassword").value;
 const c=document.getElementById("confirmPassword").value;
-
-if(p.length<6){
-msg("resetMessage","Password must contain at least 6 characters.");
-return;
-}
-
-if(p!==c){
-msg("resetMessage","Passwords do not match.");
-return;
-}
-
+if(p.length<6){msg("resetMessage","Password must contain at least 6 characters.");return;}
+if(p!==c){msg("resetMessage","Passwords do not match.");return;}
 const {error}=await db.auth.updateUser({password:p});
-
-if(error){
-msg("resetMessage","Error: "+error.message);
-return;
-}
-
-msg("resetMessage","Password updated successfully! You can now log in with your new password.");
-
+if(error){msg("resetMessage","Error: "+error.message);return;}
+msg("resetMessage","Password updated successfully. Please log in with your new password.");
 document.getElementById("newPassword").value="";
 document.getElementById("confirmPassword").value="";
-
 recoveryMode=false;
-
 setTimeout(async()=>{
-
 await db.auth.signOut();
-
-document.getElementById("resetArea").classList.add("hidden");
-document.getElementById("home").classList.remove("hidden");
-document.getElementById("advertisements").classList.remove("hidden");
-document.getElementById("advertise").classList.remove("hidden");
-document.getElementById("account").classList.remove("hidden");
-document.getElementById("authArea").classList.remove("hidden");
-document.getElementById("loggedArea").classList.add("hidden");
-document.getElementById("logoutBtn").classList.add("hidden");
-
-msg("authMessage","Please log in with your new password.");
-
+location.href=ADGO_SITE_URL;
 },1800);
-
 }
 
 async function forgotPassword(){
-
 const email=document.getElementById("email").value.trim();
-
-if(!email){
-msg("authMessage","Enter your email address first.");
-return;
-}
-
-const {error}=await db.auth.resetPasswordForEmail(email,{
-redirectTo:ADGO_SITE_URL
-});
-
-msg("authMessage",error
-?error.message
-:"Password recovery email sent. Open the newest email and tap the reset link.");
-
+if(!email){msg("authMessage","Enter your email address first.");return;}
+const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:ADGO_SITE_URL});
+msg("authMessage",error?error.message:"Password recovery email sent. Open the newest email and tap the reset link.");
 }
 
 async function signup(){
-
 const email=document.getElementById("email").value.trim();
 const password=document.getElementById("password").value;
-
-if(!email||password.length<6){
-msg("authMessage","Enter a valid email and password of at least 6 characters.");
-return;
-}
-
+if(!email||password.length<6){msg("authMessage","Enter a valid email and password of at least 6 characters.");return;}
 const {data,error}=await db.auth.signUp({
-email:email,
-password:password,
-options:{
-emailRedirectTo:ADGO_SITE_URL
-}
+email,password,options:{emailRedirectTo:ADGO_SITE_URL}
 });
-
-if(error){
-msg("authMessage","Signup error: "+error.message);
-return;
-}
-
-if(data.session?.user){
-await loadAccount(data.session.user);
-}else{
-msg("authMessage","Account created successfully! Please open your confirmation email and verify your email address. Then return here and log in.");
-}
-
+if(error){msg("authMessage","Signup error: "+error.message);return;}
+if(data.session?.user){await loadAccount(data.session.user);}
+else{msg("authMessage","Account created. Please verify your email, then log in.");}
 }
 
 async function login(){
-
 const email=document.getElementById("email").value.trim();
 const password=document.getElementById("password").value;
-
-if(!email||!password){
-msg("authMessage","Enter your email and password.");
-return;
-}
-
-const {data,error}=await db.auth.signInWithPassword({
-email,
-password
-});
-
-if(error){
-msg("authMessage",error.message);
-return;
-}
-
+if(!email||!password){msg("authMessage","Enter your email and password.");return;}
+const {data,error}=await db.auth.signInWithPassword({email,password});
+if(error){msg("authMessage",error.message);return;}
 await loadAccount(data.user);
-
 }
 
 async function logout(){
-
 await db.auth.signOut();
-
 currentUser=null;
 isAdmin=false;
-
 document.getElementById("authArea").classList.remove("hidden");
 document.getElementById("loggedArea").classList.add("hidden");
 document.getElementById("adminArea").classList.add("hidden");
 document.getElementById("logoutBtn").classList.add("hidden");
-
 }
 
 async function loadAccount(user){
-
 currentUser=user;
-
 document.getElementById("authArea").classList.add("hidden");
 document.getElementById("loggedArea").classList.remove("hidden");
 document.getElementById("logoutBtn").classList.remove("hidden");
-
 document.getElementById("welcome").textContent="Logged in: "+user.email;
 
-const {data:profile,error}=await db.from("profiles")
-.select("role")
-.eq("id",user.id)
-.maybeSingle();
-
-if(error){
-msg("adMessage","Could not load account role: "+error.message);
-return;
-}
-
-if(!profile){
-msg("adMessage","Your advertiser profile was not found. Please contact the administrator.");
-return;
-}
+const {data:profile,error}=await db.from("profiles").select("role").eq("id",user.id).maybeSingle();
+if(error){msg("adMessage","Could not load account role: "+error.message);return;}
+if(!profile){msg("adMessage","Your advertiser profile was not found. Contact the administrator.");return;}
 
 isAdmin=profile.role==="admin";
-
 document.getElementById("roleTag").textContent=isAdmin?"Main Admin":"Advertiser";
+document.getElementById("advertiserArea").classList.toggle("hidden",isAdmin);
 
 if(isAdmin){
 document.getElementById("adminArea").classList.remove("hidden");
 await loadAdmin();
 }else{
 document.getElementById("adminArea").classList.add("hidden");
-}
-
 await loadMyAds();
-
+}
 }
 
 async function loadPublicAds(){
-
 const box=document.getElementById("adsList");
-
+const now=new Date().toISOString();
 const {data,error}=await db.from("advertisements")
-.select("id,company_name,title,description,category,image_url,website_url")
+.select("id,company_name,title,description,category,image_url,website_url,plan_code,plan_name,expires_at")
 .eq("status","approved")
+.gt("expires_at",now)
 .order("created_at",{ascending:false});
 
-if(error){
-box.textContent="Could not load advertisements.";
-return;
-}
-
-if(!data?.length){
-box.textContent="No featured advertisements yet. Be the first to advertise with AdGo!";
-return;
-}
+if(error){box.textContent="Could not load advertisements: "+error.message;return;}
+if(!data?.length){box.textContent="No featured advertisements yet. Be the first to advertise with AdGo!";return;}
 
 box.innerHTML=data.map(ad=>`
 <article class="ad">
 ${ad.image_url&&validUrl(ad.image_url)?`<img src="${safe(ad.image_url)}" alt="${safe(ad.title)}" loading="lazy">`:""}
 <div class="ad-content">
-<span class="tag">Sponsored · ${safe(ad.category)}</span>
+<span class="tag">${safe(ad.plan_name||"Sponsored")} · ${safe(ad.category)}</span>
 <h3>${safe(ad.title)}</h3>
 <strong>${safe(ad.company_name)}</strong>
 <p>${safe(ad.description)}</p>
+${ad.expires_at?`<p class="muted">Promotion ends: ${new Date(ad.expires_at).toLocaleDateString()}</p>`:""}
 ${ad.website_url&&validUrl(ad.website_url)?`<a href="${safe(ad.website_url)}" target="_blank" rel="noopener noreferrer">Visit Website ↗</a>`:""}
 </div>
-</article>
-`).join("");
-
+</article>`).join("");
 }
 
 async function submitAd(){
-
 if(!currentUser)return;
-
+const code=document.getElementById("planCode").value;
+const plan=PLANS[code];
 const company=document.getElementById("company").value.trim();
 const title=document.getElementById("adTitle").value.trim();
 const description=document.getElementById("description").value.trim();
-
 const image_url=document.getElementById("imageUrl").value.trim();
 const video_url=document.getElementById("videoUrl").value.trim();
 const website_url=document.getElementById("websiteUrl").value.trim();
 
-if(!company||!title||!description){
-msg("adMessage","Please fill in company name, title and description.");
-return;
-}
-
+if(!plan){msg("adMessage","Please select an advertising plan.");return;}
+if(!company||!title||!description){msg("adMessage","Please fill in company name, title and description.");return;}
 if(!validUrl(image_url)||!validUrl(video_url)||!validUrl(website_url)){
-msg("adMessage","Please enter valid http or https URLs.");
-return;
+msg("adMessage","Please enter valid http or https URLs.");return;
 }
 
 const {data,error}=await db.from("advertisements").insert({
 user_id:currentUser.id,
 company_name:company,
-title,
-description,
+title,description,
 category:document.getElementById("category").value,
 image_url:image_url||null,
 video_url:video_url||null,
 website_url:website_url||null,
-status:"pending"
+plan_code:code,
+status:"pending",
+review_status:"pending",
+payment_status:"pending"
 }).select("id").single();
 
-if(error){
-msg("adMessage","Error: "+error.message);
-return;
-}
+if(error){msg("adMessage","Error: "+error.message);return;}
 
-msg("adMessage","Advertisement submitted! Pending admin review. Ad ID: "+data.id);
-
-document.getElementById("paymentAdId").value=data.id;
-
-["company","adTitle","description","imageUrl","videoUrl","websiteUrl"].forEach(id=>{
-document.getElementById(id).value="";
-});
-
+msg("adMessage",`Advertisement submitted! Plan: ${plan.name}. Price: ${money(plan.price)}. Please submit payment after making the payment. Ad ID: ${data.id}`);
+["company","adTitle","description","imageUrl","videoUrl","websiteUrl"].forEach(id=>document.getElementById(id).value="");
+document.getElementById("planCode").value="";
+showPlanPrice();
 await loadMyAds();
-
+document.getElementById("paymentAdId").value=data.id;
+await loadPaymentPlan();
 }
 
 async function loadMyAds(){
-
 const box=document.getElementById("myAds");
-
 const {data,error}=await db.from("advertisements")
-.select("id,title,status,created_at")
+.select("id,title,status,review_status,payment_status,created_at,plan_code,plan_name,plan_price,duration_days,expires_at")
 .eq("user_id",currentUser.id)
 .order("created_at",{ascending:false});
 
-if(error){
-box.textContent=error.message;
-return;
-}
-
-if(!data?.length){
-box.textContent="You have not submitted any advertisements yet.";
-return;
-}
+if(error){box.textContent=error.message;return;}
+if(!data?.length){box.textContent="You have not submitted any advertisements yet.";return;}
 
 box.innerHTML=data.map(ad=>`
 <div class="item">
 <strong>${safe(ad.title)}</strong><br>
-Status: <span class="tag">${safe(ad.status)}</span><br>
+Plan: ${safe(ad.plan_name||"Not set")} — ${money(ad.plan_price||0)} / ${safe(ad.duration_days||0)} days<br>
+Advertisement Status: <span class="tag">${safe(ad.status)}</span><br>
+Review: ${safe(ad.review_status||"pending")}<br>
+Payment: ${safe(ad.payment_status||"pending")}<br>
+${ad.expires_at?`Expires: ${new Date(ad.expires_at).toLocaleString()}`:"Promotion period starts after approval and payment verification."}<br>
 <small>Ad ID: ${safe(ad.id)}</small><br>
 <button class="secondary" onclick="copyAdId('${safe(ad.id)}')">Copy Ad ID</button>
-</div>
-`).join("");
+</div>`).join("");
 
+const select=document.getElementById("paymentAdId");
+select.innerHTML='<option value="">Select your advertisement</option>'+data
+.filter(ad=>ad.status!=="rejected"&&ad.payment_status!=="verified")
+.map(ad=>`<option value="${safe(ad.id)}">${safe(ad.title)} — ${money(ad.plan_price||0)} (${safe(ad.status)})</option>`).join("");
 }
 
 async function copyAdId(id){
-
-try{
-await navigator.clipboard.writeText(id);
-alert("Advertisement ID copied.");
-}catch(e){
-alert("Ad ID: "+id);
+try{await navigator.clipboard.writeText(id);alert("Advertisement ID copied.");}
+catch(e){alert("Ad ID: "+id);}
 }
 
+async function loadPaymentPlan(){
+const id=document.getElementById("paymentAdId").value;
+document.getElementById("paymentAmount").value="";
+msg("paymentPlanInfo","");
+if(!id)return;
+
+const {data,error}=await db.from("advertisements")
+.select("id,title,plan_name,plan_price,duration_days,status,payment_status")
+.eq("id",id).eq("user_id",currentUser.id).maybeSingle();
+
+if(error||!data){msg("paymentPlanInfo","Could not load this advertisement.");return;}
+if(data.payment_status==="verified"){msg("paymentPlanInfo","Payment is already verified for this advertisement.");return;}
+document.getElementById("paymentAmount").value=data.plan_price;
+msg("paymentPlanInfo",`${data.title} — ${data.plan_name}, ${data.duration_days} days. Exact payment: ${money(data.plan_price)}.`);
 }
 
 async function submitPayment(){
-
 if(!currentUser)return;
-
-const advertisement_id=document.getElementById("paymentAdId").value.trim();
+const advertisement_id=document.getElementById("paymentAdId").value;
 const amount=Number(document.getElementById("paymentAmount").value);
 const transaction_reference=document.getElementById("paymentReference").value.trim();
 const payment_method=document.getElementById("paymentMethod").value;
 
-if(!advertisement_id||!Number.isFinite(amount)||amount<=0||!transaction_reference){
-msg("paymentMessage","Enter the Ad ID, amount and transaction reference.");
-return;
+if(!advertisement_id||!amount||!transaction_reference){
+msg("paymentMessage","Select an advertisement and enter your transaction reference.");return;
 }
+
+const {data:ad,error:adError}=await db.from("advertisements")
+.select("id,plan_code,plan_price,payment_status")
+.eq("id",advertisement_id).eq("user_id",currentUser.id).maybeSingle();
+
+if(adError||!ad){msg("paymentMessage","Advertisement not found or access denied.");return;}
+if(ad.payment_status==="verified"){msg("paymentMessage","Payment is already verified for this advertisement.");return;}
+if(Number(ad.plan_price)!==amount){msg("paymentMessage","The amount does not match the selected plan.");return;}
+
+const {data:existing}=await db.from("adgo_payments")
+.select("id,status").eq("advertisement_id",advertisement_id)
+.in("status",["pending","verified"]);
+
+if(existing?.length){msg("paymentMessage","A payment request already exists for this advertisement. Please wait for admin verification.");return;}
 
 const {error}=await db.from("adgo_payments").insert({
 user_id:currentUser.id,
@@ -590,149 +563,110 @@ advertisement_id,
 amount,
 payment_method,
 transaction_reference,
+plan_code:ad.plan_code,
 status:"pending"
 });
 
-msg("paymentMessage",error
-?"Payment submission error: "+error.message
-:"Payment details submitted. Admin will verify the payment.");
+if(error){msg("paymentMessage","Payment submission error: "+error.message);return;}
 
+msg("paymentMessage","Payment details submitted successfully. Your advertisement will go live only after admin approval and payment verification.");
+document.getElementById("paymentReference").value="";
+await loadMyAds();
 }
 
 async function loadAdmin(){
-
 const adsBox=document.getElementById("adminAds");
 const payBox=document.getElementById("adminPayments");
 
 const {data:ads,error:adsError}=await db.from("advertisements")
-.select("*")
-.order("created_at",{ascending:false});
+.select("*").order("created_at",{ascending:false});
 
-if(adsError){
-adsBox.textContent=adsError.message;
-}else if(!ads?.length){
-adsBox.textContent="No advertisement requests.";
-}else{
-
+if(adsError){adsBox.textContent=adsError.message;}
+else if(!ads?.length){adsBox.textContent="No advertisement requests.";}
+else{
 adsBox.innerHTML=ads.map(ad=>`
 <div class="item">
 <strong>${safe(ad.title)}</strong> — ${safe(ad.company_name)}<br>
+Plan: ${safe(ad.plan_name||"Not set")} — ${money(ad.plan_price||0)} / ${safe(ad.duration_days||0)} days<br>
 Category: ${safe(ad.category)}<br>
 Status: <span class="tag">${safe(ad.status)}</span><br>
+Review: ${safe(ad.review_status||"pending")}<br>
+Payment: ${safe(ad.payment_status||"pending")}<br>
 <small>Ad ID: ${safe(ad.id)}</small>
 <p>${safe(ad.description)}</p>
-<button onclick="changeAdStatus('${safe(ad.id)}','approved')">Approve</button>
-<button class="danger" onclick="changeAdStatus('${safe(ad.id)}','rejected')">Reject</button>
-</div>
-`).join("");
-
+${ad.expires_at?`<p>Expires: ${new Date(ad.expires_at).toLocaleString()}</p>`:""}
+<button onclick="changeAdReview('${safe(ad.id)}','approved')">Approve Advertisement</button>
+<button class="danger" onclick="changeAdReview('${safe(ad.id)}','rejected')">Reject Advertisement</button>
+</div>`).join("");
 }
 
 const {data:pays,error:payError}=await db.from("adgo_payments")
-.select("*")
-.order("created_at",{ascending:false});
+.select("*").order("created_at",{ascending:false});
 
-if(payError){
-payBox.textContent=payError.message;
-}else if(!pays?.length){
-payBox.textContent="No payment requests.";
-}else{
-
+if(payError){payBox.textContent=payError.message;}
+else if(!pays?.length){payBox.textContent="No payment requests.";}
+else{
 payBox.innerHTML=pays.map(p=>`
 <div class="item">
-<strong>Payment: ₹${safe(p.amount)}</strong><br>
+<strong>Payment: ${money(p.amount)}</strong><br>
 Method: ${safe(p.payment_method)}<br>
 Transaction reference: ${safe(p.transaction_reference)}<br>
+Plan: ${safe(p.plan_code||"")}<br>
 Advertisement ID: ${safe(p.advertisement_id)}<br>
 Status: <span class="tag">${safe(p.status)}</span><br>
-<button onclick="changePaymentStatus('${safe(p.id)}','verified')">Mark Verified</button>
-<button class="danger" onclick="changePaymentStatus('${safe(p.id)}','rejected')">Reject</button>
-</div>
-`).join("");
-
+${p.status==="pending"?`
+<button class="success" onclick="changePaymentStatus('${safe(p.id)}','verified')">Verify Payment</button>
+<button class="danger" onclick="changePaymentStatus('${safe(p.id)}','rejected')">Reject Payment</button>`:""}
+</div>`).join("");
+}
 }
 
-}
-
-async function changeAdStatus(id,status){
-
+async function changeAdReview(id,status){
 if(!isAdmin)return alert("Admin access required.");
-
-if(!confirm("Change advertisement status to "+status+"?"))return;
-
+if(!confirm("Set advertisement review to "+status+"?"))return;
 const {error}=await db.from("advertisements")
-.update({status})
-.eq("id",id);
-
-if(error){
-alert(error.message);
-return;
-}
-
+.update({review_status:status}).eq("id",id);
+if(error){alert(error.message);return;}
 await loadAdmin();
 await loadPublicAds();
-await loadMyAds();
-
 }
 
 async function changePaymentStatus(id,status){
-
 if(!isAdmin)return alert("Admin access required.");
-
 if(!confirm(status==="verified"
 ?"Have you checked your actual bank/UPI account and confirmed the money was received?"
 :"Reject this payment request?"))return;
 
 const {error}=await db.from("adgo_payments")
-.update({status})
-.eq("id",id);
+.update({status}).eq("id",id);
 
-if(error){
-alert(error.message);
-return;
-}
-
+if(error){alert(error.message);return;}
 await loadAdmin();
-
+await loadPublicAds();
 }
 
 async function start(){
-
 await loadPublicAds();
 
 db.auth.onAuthStateChange((event,session)=>{
-
-if(event==="PASSWORD_RECOVERY"){
-showResetForm();
-return;
-}
-
+if(event==="PASSWORD_RECOVERY"){showResetForm();return;}
 if(event==="SIGNED_OUT"){
 currentUser=null;
 isAdmin=false;
-
 document.getElementById("authArea").classList.remove("hidden");
 document.getElementById("loggedArea").classList.add("hidden");
 document.getElementById("adminArea").classList.add("hidden");
 document.getElementById("logoutBtn").classList.add("hidden");
 }
-
 if(event==="SIGNED_IN"&&session?.user&&!recoveryMode){
 loadAccount(session.user);
 }
-
 });
 
 const {data}=await db.auth.getSession();
-
-if(data.session?.user&&!recoveryMode){
-await loadAccount(data.session.user);
+if(data.session?.user&&!recoveryMode)await loadAccount(data.session.user);
 }
-
-}
-
 start();
-
 </script>
 </body>
 </html>
