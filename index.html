@@ -3,21 +3,21 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="google" content="notranslate">
 <title>AdGo - Global Advertising Marketplace</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f5f8ff;color:#17233b}
-header{background:#fff;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;box-shadow:0 2px 12px #0001}
+header{background:white;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;box-shadow:0 2px 12px #0001}
 .logo{font-size:27px;font-weight:900;color:#1264d8}
 nav{display:flex;gap:15px;flex-wrap:wrap}
 a{color:#1264d8;text-decoration:none;font-weight:bold}
 button{background:#1264d8;color:white;border:0;padding:12px 18px;border-radius:8px;font-weight:bold;cursor:pointer}
 button:hover{background:#084ca9}
-button.secondary{background:#e7efff;color:#1264d8}
-button.danger{background:#c62828}
+.secondary{background:#e7efff;color:#1264d8}
+.danger{background:#c62828}
 main{max-width:1100px;margin:auto;padding:22px}
 .hero{background:linear-gradient(120deg,#0754c7,#43a4ff);color:white;padding:45px 25px;border-radius:18px;text-align:center;margin:15px 0 25px}
 .hero h1{font-size:38px;margin:0 0 12px}
@@ -30,7 +30,7 @@ h2{color:#155bb5;margin-top:0}
 .ad-content{padding:14px}
 .ad h3{margin:5px 0;color:#164f9c}
 input,textarea,select{width:100%;padding:12px;margin:7px 0 14px;border:1px solid #cbd7e8;border-radius:8px;font-size:15px;background:white}
-textarea{min-height:90px;resize:vertical}
+textarea{min-height:90px}
 label{font-weight:bold;font-size:14px}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .hidden{display:none!important}
@@ -39,358 +39,324 @@ label{font-weight:bold;font-size:14px}
 .item{padding:14px;border:1px solid #e1e9f5;border-radius:10px;margin:10px 0;overflow-wrap:anywhere}
 footer{text-align:center;padding:28px;color:#66758c}
 hr{border:0;border-top:1px solid #e4eaf3;margin:20px 0}
-@media(max-width:600px){.hero h1{font-size:29px}.form-grid{grid-template-columns:1fr}main{padding:14px}header{padding:14px}}
+@media(max-width:600px){.hero h1{font-size:29px}.form-grid{grid-template-columns:1fr}main{padding:14px}}
 </style>
 </head>
 <body>
-
 <header>
-  <div class="logo">AdGo</div>
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#advertisements">Explore Ads</a>
-    <a href="#advertise">Advertise With Us</a>
-    <a href="#account">Account</a>
-  </nav>
-  <button id="logoutBtn" class="secondary hidden" onclick="logout()">Logout</button>
+<div class="logo">AdGo</div>
+<nav>
+<a href="#home">Home</a><a href="#advertisements">Explore Ads</a>
+<a href="#advertise">Advertise With Us</a><a href="#account">Account</a>
+</nav>
+<button id="logoutBtn" class="secondary hidden" onclick="logout()">Logout</button>
 </header>
 
 <main>
 <section id="home" class="hero">
-  <h1>Advertise. Connect. Grow.</h1>
-  <p>Discover brands, products and services from around the world.</p>
-  <button onclick="document.getElementById('advertise').scrollIntoView({behavior:'smooth'})">Advertise With AdGo</button>
+<h1>Advertise. Connect. Grow.</h1>
+<p>Discover brands, products and services from around the world.</p>
+<button onclick="document.getElementById('advertise').scrollIntoView({behavior:'smooth'})">Advertise With AdGo</button>
 </section>
 
 <section id="advertisements" class="section">
-  <h2>Featured Advertisements</h2>
-  <p class="muted">Discover approved advertisements from businesses.</p>
-  <div id="adsList" class="grid">Loading advertisements...</div>
+<h2>Featured Advertisements</h2>
+<p class="muted">Discover approved advertisements from businesses.</p>
+<div id="adsList" class="grid">Loading advertisements...</div>
 </section>
 
 <section class="section">
-  <h2>Explore Categories</h2>
-  <div class="grid">
-    <div class="item">📱 Electronics</div>
-    <div class="item">👕 Fashion</div>
-    <div class="item">🚗 Automobiles</div>
-    <div class="item">🏠 Real Estate</div>
-    <div class="item">💼 Business & Services</div>
-    <div class="item">🎓 Education</div>
-    <div class="item">✈️ Travel</div>
-    <div class="item">🍽️ Food & Restaurants</div>
-  </div>
+<h2>Explore Categories</h2>
+<div class="grid">
+<div class="item">📱 Electronics</div><div class="item">👕 Fashion</div>
+<div class="item">🚗 Automobiles</div><div class="item">🏠 Real Estate</div>
+<div class="item">💼 Business & Services</div><div class="item">🎓 Education</div>
+<div class="item">✈️ Travel</div><div class="item">🍽️ Food & Restaurants</div>
+</div>
 </section>
 
 <section id="advertise" class="section">
-  <h2>Advertise With AdGo</h2>
-  <p>Promote your company, product or service to a wider audience.</p>
-  <button onclick="document.getElementById('account').scrollIntoView({behavior:'smooth'})">Submit Your Advertisement</button>
+<h2>Advertise With AdGo</h2>
+<p>Promote your company, product or service to a wider audience.</p>
+<button onclick="document.getElementById('account').scrollIntoView({behavior:'smooth'})">Submit Your Advertisement</button>
+</section>
+
+<section id="resetArea" class="section hidden">
+<h2>Reset Your Password</h2>
+<p>Create a new password for your AdGo account.</p>
+<label>New Password</label>
+<input id="newPassword" type="password" minlength="6" placeholder="Enter new password">
+<label>Confirm New Password</label>
+<input id="confirmPassword" type="password" minlength="6" placeholder="Confirm new password">
+<button onclick="updatePassword()">Update Password</button>
+<p id="resetMessage" class="muted"></p>
 </section>
 
 <section id="account" class="section">
-  <h2>Advertiser Account</h2>
-  <div id="authArea">
-    <p class="muted">Create an account or log in to submit your advertisement.</p>
-    <label>Email</label>
-    <input id="email" type="email" placeholder="Your email address">
-    <label>Password</label>
-    <input id="password" type="password" placeholder="Password (minimum 6 characters)">
-    <div class="grid">
-      <button onclick="signup()">Create Account</button>
-      <button class="secondary" onclick="login()">Login</button>
-    </div>
-    <p id="authMessage" class="muted"></p>
-  </div>
-  <div id="loggedArea" class="hidden">
-    <p id="welcome"></p>
-    <span class="tag" id="roleTag">Advertiser</span>
-    <hr>
-    <h3>Submit an Advertisement</h3>
-    <label>Company / Business Name</label>
-    <input id="company" placeholder="Company name">
-    <label>Advertisement Title</label>
-    <input id="adTitle" placeholder="Product or service title">
-    <label>Description</label>
-    <textarea id="description" placeholder="Describe your product or service"></textarea>
-    <label>Category</label>
-    <select id="category">
-      <option>Electronics</option><option>Fashion</option>
-      <option>Automobiles</option><option>Real Estate</option>
-      <option>Business & Services</option><option>Education</option>
-      <option>Travel</option><option>Food & Restaurants</option>
-      <option>Other</option>
-    </select>
-    <label>Image URL (optional)</label>
-    <input id="imageUrl" type="url" placeholder="https://example.com/image.jpg">
-    <label>Video URL (optional)</label>
-    <input id="videoUrl" type="url" placeholder="https://example.com/video">
-    <label>Company Website URL (optional)</label>
-    <input id="websiteUrl" type="url" placeholder="https://yourcompany.com">
-    <button onclick="submitAd()">Submit Advertisement</button>
-    <p id="adMessage" class="muted"></p>
-    <hr>
-    <h3>My Advertisements</h3>
-    <div id="myAds">Loading...</div>
-    <hr>
-    <h3>Submit Payment Details</h3>
-    <p class="muted">First contact the AdGo administrator for the current advertising price and payment instructions. Never share your UPI PIN or OTP.</p>
-    <label>Advertisement ID</label>
-    <input id="paymentAdId" placeholder="Paste your advertisement ID">
-    <label>Amount paid (INR)</label>
-    <input id="paymentAmount" type="number" min="1" placeholder="Amount">
-    <label>Payment method</label>
-    <select id="paymentMethod"><option>UPI</option><option>Bank Transfer</option></select>
-    <label>Transaction reference / UTR</label>
-    <input id="paymentReference" placeholder="Enter transaction reference">
-    <button onclick="submitPayment()">Submit Payment Details</button>
-    <p id="paymentMessage" class="muted"></p>
-  </div>
+<h2>Advertiser Account</h2>
+<div id="authArea">
+<p class="muted">Create an account or log in to submit your advertisement.</p>
+<label>Email</label>
+<input id="email" type="email" placeholder="Your email address">
+<label>Password</label>
+<input id="password" type="password" placeholder="Password (minimum 6 characters)">
+<div class="grid">
+<button onclick="signup()">Create Account</button>
+<button class="secondary" onclick="login()">Login</button>
+</div>
+<button class="secondary" onclick="forgotPassword()">Forgot Password?</button>
+<p id="authMessage" class="muted"></p>
+</div>
+
+<div id="loggedArea" class="hidden">
+<p id="welcome"></p>
+<span class="tag" id="roleTag">Advertiser</span>
+<hr>
+<h3>Submit an Advertisement</h3>
+<label>Company / Business Name</label>
+<input id="company" placeholder="Company name">
+<label>Advertisement Title</label>
+<input id="adTitle" placeholder="Product or service title">
+<label>Description</label>
+<textarea id="description" placeholder="Describe your product or service"></textarea>
+<label>Category</label>
+<select id="category">
+<option>Electronics</option><option>Fashion</option><option>Automobiles</option>
+<option>Real Estate</option><option>Business & Services</option>
+<option>Education</option><option>Travel</option><option>Food & Restaurants</option><option>Other</option>
+</select>
+<label>Image URL (optional)</label>
+<input id="imageUrl" type="url" placeholder="https://example.com/image.jpg">
+<label>Video URL (optional)</label>
+<input id="videoUrl" type="url" placeholder="https://example.com/video">
+<label>Company Website URL (optional)</label>
+<input id="websiteUrl" type="url" placeholder="https://yourcompany.com">
+<button onclick="submitAd()">Submit Advertisement</button>
+<p id="adMessage" class="muted"></p>
+<hr><h3>My Advertisements</h3>
+<div id="myAds">Loading...</div>
+<hr><h3>Submit Payment Details</h3>
+<p class="muted">Contact the AdGo administrator for current prices and payment instructions. Never share your UPI PIN or OTP.</p>
+<label>Advertisement ID</label>
+<input id="paymentAdId" placeholder="Paste your advertisement ID">
+<label>Amount paid (INR)</label>
+<input id="paymentAmount" type="number" min="1" placeholder="Amount">
+<label>Payment method</label>
+<select id="paymentMethod"><option>UPI</option><option>Bank Transfer</option></select>
+<label>Transaction reference / UTR</label>
+<input id="paymentReference" placeholder="Enter transaction reference">
+<button onclick="submitPayment()">Submit Payment Details</button>
+<p id="paymentMessage" class="muted"></p>
+</div>
 </section>
 
 <section id="adminArea" class="section hidden">
-  <h2>AdGo Admin Dashboard</h2>
-  <p class="muted">Review advertisements and verify payments after checking the actual funds received.</p>
-  <h3>Advertisement Requests</h3>
-  <div id="adminAds">Loading...</div>
-  <hr>
-  <h3>Payment Requests</h3>
-  <div id="adminPayments">Loading...</div>
+<h2>AdGo Admin Dashboard</h2>
+<p class="muted">Review advertisements and verify payments after checking the actual funds received.</p>
+<h3>Advertisement Requests</h3><div id="adminAds">Loading...</div>
+<hr><h3>Payment Requests</h3><div id="adminPayments">Loading...</div>
 </section>
 </main>
 
 <footer>
-  <strong>AdGo</strong><br>
-  Advertise. Connect. Grow.<br>
-  <span class="muted">Global Advertising Marketplace</span><br><br>
-  <a href="mailto:contact@adgo.com">Contact</a> ·
-  <a href="#home">About AdGo</a> ·
-  Privacy Policy · Terms
-  <p>© 2026 AdGo. All rights reserved.</p>
+<strong>AdGo</strong><br>Advertise. Connect. Grow.<br>
+<span class="muted">Global Advertising Marketplace</span><br><br>
+<a href="mailto:contact@adgo.com">Contact</a> ·
+<a href="#home">About AdGo</a> · Privacy Policy · Terms
+<p>© 2026 AdGo. All rights reserved.</p>
 </footer>
 
 <script>
-const SUPABASE_URL = "https://xdbyihcawhzrcckawoyl.supabase.co";
-const SUPABASE_KEY = "sb_publishable_Doo-ZbyGXFK-_wPWrAt4AA_2Y-teqUq";
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-let currentUser = null;
-let isAdmin = false;
+const SUPABASE_URL="https://xdbyihcawhzrcckawoyl.supabase.co";
+const SUPABASE_KEY="sb_publishable_Doo-ZbyGXFK-_wPWrAt4AA_2Y-teqUq";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let currentUser=null,isAdmin=false,recoveryMode=false;
 
 function msg(id,text){document.getElementById(id).textContent=text;}
-function safe(value){
-  return String(value ?? "").replace(/[&<>"']/g,c=>({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  }[c]));
+function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function validUrl(v){
+ if(!v)return true;
+ try{let u=new URL(v);return u.protocol==="https:"||u.protocol==="http:"}
+ catch(e){return false}
 }
-function validUrl(value){
-  if(!value) return true;
-  try{const u=new URL(value);return u.protocol==="https:"||u.protocol==="http:"}
-  catch(e){return false}
+
+function showResetForm(){
+ recoveryMode=true;
+ document.getElementById("resetArea").classList.remove("hidden");
+ document.getElementById("account").classList.add("hidden");
+ document.getElementById("home").classList.add("hidden");
+ document.getElementById("advertisements").classList.add("hidden");
+ document.getElementById("advertise").classList.add("hidden");
+ document.getElementById("resetArea").scrollIntoView({behavior:"smooth"});
+}
+
+async function updatePassword(){
+ const p=document.getElementById("newPassword").value;
+ const c=document.getElementById("confirmPassword").value;
+ if(p.length<6){msg("resetMessage","Password must contain at least 6 characters.");return;}
+ if(p!==c){msg("resetMessage","Passwords do not match.");return;}
+ const {error}=await db.auth.updateUser({password:p});
+ if(error){msg("resetMessage","Error: "+error.message);return;}
+ msg("resetMessage","Password updated successfully! You can now log in with your new password.");
+ document.getElementById("newPassword").value="";
+ document.getElementById("confirmPassword").value="";
+ recoveryMode=false;
+ setTimeout(async()=>{
+  await db.auth.signOut();
+  document.getElementById("resetArea").classList.add("hidden");
+  document.getElementById("home").classList.remove("hidden");
+  document.getElementById("advertisements").classList.remove("hidden");
+  document.getElementById("advertise").classList.remove("hidden");
+  document.getElementById("account").classList.remove("hidden");
+  document.getElementById("authArea").classList.remove("hidden");
+  document.getElementById("loggedArea").classList.add("hidden");
+  document.getElementById("logoutBtn").classList.add("hidden");
+  msg("authMessage","Please log in with your new password.");
+ },1800);
+}
+
+async function forgotPassword(){
+ const email=document.getElementById("email").value.trim();
+ if(!email){msg("authMessage","Enter your email address first.");return;}
+ const {error}=await db.auth.resetPasswordForEmail(email,{
+  redirectTo:"https://trinathdev.github.io/adgo/"
+ });
+ msg("authMessage",error?error.message:"Password recovery email sent. Open the newest email and tap the reset link.");
 }
 
 async function signup(){
-  const email=document.getElementById("email").value.trim();
-  const password=document.getElementById("password").value;
-  if(!email||password.length<6){msg("authMessage","Enter a valid email and password of at least 6 characters.");return;}
-  const {error}=await db.auth.signUp({email,password});
-  msg("authMessage",error?error.message:"Account created. If email confirmation is enabled, verify your email, then log in.");
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+ if(!email||password.length<6){msg("authMessage","Enter a valid email and password of at least 6 characters.");return;}
+ const {error}=await db.auth.signUp({email,password});
+ msg("authMessage",error?error.message:"Account created. If email confirmation is enabled, verify your email, then log in.");
 }
-
 async function login(){
-  const email=document.getElementById("email").value.trim();
-  const password=document.getElementById("password").value;
-  const {data,error}=await db.auth.signInWithPassword({email,password});
-  if(error){msg("authMessage",error.message);return;}
-  await loadAccount(data.user);
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+ const {data,error}=await db.auth.signInWithPassword({email,password});
+ if(error){msg("authMessage",error.message);return;}
+ await loadAccount(data.user);
 }
-
 async function logout(){
-  await db.auth.signOut();
-  currentUser=null;isAdmin=false;
-  document.getElementById("authArea").classList.remove("hidden");
-  document.getElementById("loggedArea").classList.add("hidden");
-  document.getElementById("adminArea").classList.add("hidden");
-  document.getElementById("logoutBtn").classList.add("hidden");
+ await db.auth.signOut();
+ currentUser=null;isAdmin=false;
+ document.getElementById("authArea").classList.remove("hidden");
+ document.getElementById("loggedArea").classList.add("hidden");
+ document.getElementById("adminArea").classList.add("hidden");
+ document.getElementById("logoutBtn").classList.add("hidden");
 }
-
 async function loadAccount(user){
-  currentUser=user;
-  document.getElementById("authArea").classList.add("hidden");
-  document.getElementById("loggedArea").classList.remove("hidden");
-  document.getElementById("logoutBtn").classList.remove("hidden");
-  document.getElementById("welcome").textContent="Logged in: "+user.email;
-
-  const {data:profile,error}=await db.from("profiles")
-    .select("role").eq("id",user.id).maybeSingle();
-
-  if(error){msg("adMessage","Could not load account role: "+error.message);return;}
-  isAdmin=profile?.role==="admin";
-  document.getElementById("roleTag").textContent=isAdmin?"Main Admin":"Advertiser";
-
-  if(isAdmin){
-    document.getElementById("adminArea").classList.remove("hidden");
-    await loadAdmin();
-  }
-  await loadMyAds();
+ currentUser=user;
+ document.getElementById("authArea").classList.add("hidden");
+ document.getElementById("loggedArea").classList.remove("hidden");
+ document.getElementById("logoutBtn").classList.remove("hidden");
+ document.getElementById("welcome").textContent="Logged in: "+user.email;
+ const {data:profile,error}=await db.from("profiles").select("role").eq("id",user.id).maybeSingle();
+ if(error){msg("adMessage","Could not load account role: "+error.message);return;}
+ isAdmin=profile?.role==="admin";
+ document.getElementById("roleTag").textContent=isAdmin?"Main Admin":"Advertiser";
+ if(isAdmin){document.getElementById("adminArea").classList.remove("hidden");await loadAdmin();}
+ await loadMyAds();
 }
-
 async function loadPublicAds(){
-  const box=document.getElementById("adsList");
-  const {data,error}=await db.from("advertisements")
-    .select("id,company_name,title,description,category,image_url,website_url")
-    .eq("status","approved").order("created_at",{ascending:false});
-  if(error){box.textContent="Could not load advertisements.";return;}
-  if(!data?.length){box.textContent="No featured advertisements yet. Be the first to advertise with AdGo!";return;}
-  box.innerHTML=data.map(ad=>`
-    <article class="ad">
-      ${ad.image_url&&validUrl(ad.image_url)?`<img src="${safe(ad.image_url)}" alt="${safe(ad.title)}" loading="lazy">`:""}
-      <div class="ad-content">
-        <span class="tag">Sponsored · ${safe(ad.category)}</span>
-        <h3>${safe(ad.title)}</h3>
-        <strong>${safe(ad.company_name)}</strong>
-        <p>${safe(ad.description)}</p>
-        ${ad.website_url&&validUrl(ad.website_url)?`<a href="${safe(ad.website_url)}" target="_blank" rel="noopener noreferrer">Visit Website ↗</a>`:""}
-      </div>
-    </article>`).join("");
+ const box=document.getElementById("adsList");
+ const {data,error}=await db.from("advertisements").select("id,company_name,title,description,category,image_url,website_url").eq("status","approved").order("created_at",{ascending:false});
+ if(error){box.textContent="Could not load advertisements.";return;}
+ if(!data?.length){box.textContent="No featured advertisements yet. Be the first to advertise with AdGo!";return;}
+ box.innerHTML=data.map(ad=>`<article class="ad">
+ ${ad.image_url&&validUrl(ad.image_url)?`<img src="${safe(ad.image_url)}" alt="${safe(ad.title)}" loading="lazy">`:""}
+ <div class="ad-content"><span class="tag">Sponsored · ${safe(ad.category)}</span>
+ <h3>${safe(ad.title)}</h3><strong>${safe(ad.company_name)}</strong><p>${safe(ad.description)}</p>
+ ${ad.website_url&&validUrl(ad.website_url)?`<a href="${safe(ad.website_url)}" target="_blank" rel="noopener noreferrer">Visit Website ↗</a>`:""}
+ </div></article>`).join("");
 }
-
 async function submitAd(){
-  if(!currentUser)return;
-  const company=document.getElementById("company").value.trim();
-  const title=document.getElementById("adTitle").value.trim();
-  const description=document.getElementById("description").value.trim();
-  const image_url=document.getElementById("imageUrl").value.trim();
-  const video_url=document.getElementById("videoUrl").value.trim();
-  const website_url=document.getElementById("websiteUrl").value.trim();
-
-  if(!company||!title||!description){msg("adMessage","Please fill in company name, title and description.");return;}
-  if(!validUrl(image_url)||!validUrl(video_url)||!validUrl(website_url)){
-    msg("adMessage","Please enter valid http or https URLs.");return;
-  }
-  const {data,error}=await db.from("advertisements").insert({
-    user_id:currentUser.id,
-    company_name:company,
-    title,
-    description,
-    category:document.getElementById("category").value,
-    image_url:image_url||null,
-    video_url:video_url||null,
-    website_url:website_url||null,
-    status:"pending"
-  }).select("id").single();
-
-  if(error){msg("adMessage","Error: "+error.message);return;}
-  msg("adMessage","Advertisement submitted! It is pending admin review. Your Ad ID: "+data.id);
-  document.getElementById("paymentAdId").value=data.id;
-  ["company","adTitle","description","imageUrl","videoUrl","websiteUrl"].forEach(id=>document.getElementById(id).value="");
-  await loadMyAds();
+ if(!currentUser)return;
+ const company=document.getElementById("company").value.trim();
+ const title=document.getElementById("adTitle").value.trim();
+ const description=document.getElementById("description").value.trim();
+ const image_url=document.getElementById("imageUrl").value.trim();
+ const video_url=document.getElementById("videoUrl").value.trim();
+ const website_url=document.getElementById("websiteUrl").value.trim();
+ if(!company||!title||!description){msg("adMessage","Please fill in company name, title and description.");return;}
+ if(!validUrl(image_url)||!validUrl(video_url)||!validUrl(website_url)){msg("adMessage","Please enter valid http or https URLs.");return;}
+ const {data,error}=await db.from("advertisements").insert({
+ user_id:currentUser.id,company_name:company,title,description,
+ category:document.getElementById("category").value,
+ image_url:image_url||null,video_url:video_url||null,website_url:website_url||null,status:"pending"
+ }).select("id").single();
+ if(error){msg("adMessage","Error: "+error.message);return;}
+ msg("adMessage","Advertisement submitted! Pending admin review. Ad ID: "+data.id);
+ document.getElementById("paymentAdId").value=data.id;
+ ["company","adTitle","description","imageUrl","videoUrl","websiteUrl"].forEach(id=>document.getElementById(id).value="");
+ await loadMyAds();
 }
-
 async function loadMyAds(){
-  const box=document.getElementById("myAds");
-  const {data,error}=await db.from("advertisements")
-    .select("id,title,status,created_at")
-    .eq("user_id",currentUser.id).order("created_at",{ascending:false});
-  if(error){box.textContent=error.message;return;}
-  if(!data?.length){box.textContent="You have not submitted any advertisements yet.";return;}
-  box.innerHTML=data.map(ad=>`
-    <div class="item">
-      <strong>${safe(ad.title)}</strong><br>
-      Status: <span class="tag">${safe(ad.status)}</span><br>
-      <small>Ad ID: ${safe(ad.id)}</small><br>
-      <button class="secondary" onclick="copyAdId('${safe(ad.id)}')">Copy Ad ID</button>
-    </div>`).join("");
+ const box=document.getElementById("myAds");
+ const {data,error}=await db.from("advertisements").select("id,title,status,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false});
+ if(error){box.textContent=error.message;return;}
+ if(!data?.length){box.textContent="You have not submitted any advertisements yet.";return;}
+ box.innerHTML=data.map(ad=>`<div class="item"><strong>${safe(ad.title)}</strong><br>Status: <span class="tag">${safe(ad.status)}</span><br><small>Ad ID: ${safe(ad.id)}</small><br><button class="secondary" onclick="copyAdId('${safe(ad.id)}')">Copy Ad ID</button></div>`).join("");
 }
 async function copyAdId(id){
-  try{await navigator.clipboard.writeText(id);alert("Advertisement ID copied.");}
-  catch(e){alert("Ad ID: "+id);}
+ try{await navigator.clipboard.writeText(id);alert("Advertisement ID copied.");}
+ catch(e){alert("Ad ID: "+id);}
 }
-
 async function submitPayment(){
-  if(!currentUser)return;
-  const advertisement_id=document.getElementById("paymentAdId").value.trim();
-  const amount=Number(document.getElementById("paymentAmount").value);
-  const transaction_reference=document.getElementById("paymentReference").value.trim();
-  const payment_method=document.getElementById("paymentMethod").value;
-  if(!advertisement_id||!Number.isFinite(amount)||amount<=0||!transaction_reference){
-    msg("paymentMessage","Enter the Ad ID, amount and transaction reference.");return;
-  }
-  const {error}=await db.from("adgo_payments").insert({
-    user_id:currentUser.id,
-    advertisement_id,
-    amount,
-    payment_method,
-    transaction_reference,
-    status:"pending"
-  });
-  msg("paymentMessage",error?"Payment submission error: "+error.message:"Payment details submitted. Admin will verify the payment.");
+ if(!currentUser)return;
+ const advertisement_id=document.getElementById("paymentAdId").value.trim();
+ const amount=Number(document.getElementById("paymentAmount").value);
+ const transaction_reference=document.getElementById("paymentReference").value.trim();
+ const payment_method=document.getElementById("paymentMethod").value;
+ if(!advertisement_id||!Number.isFinite(amount)||amount<=0||!transaction_reference){msg("paymentMessage","Enter the Ad ID, amount and transaction reference.");return;}
+ const {error}=await db.from("adgo_payments").insert({user_id:currentUser.id,advertisement_id,amount,payment_method,transaction_reference,status:"pending"});
+ msg("paymentMessage",error?"Payment submission error: "+error.message:"Payment details submitted. Admin will verify the payment.");
 }
-
 async function loadAdmin(){
-  const adsBox=document.getElementById("adminAds");
-  const payBox=document.getElementById("adminPayments");
-
-  const {data:ads,error:adsError}=await db.from("advertisements")
-    .select("*").order("created_at",{ascending:false});
-  if(adsError){adsBox.textContent=adsError.message;}
-  else if(!ads?.length){adsBox.textContent="No advertisement requests.";}
-  else{
-    adsBox.innerHTML=ads.map(ad=>`
-      <div class="item">
-        <strong>${safe(ad.title)}</strong> — ${safe(ad.company_name)}<br>
-        Category: ${safe(ad.category)}<br>
-        Status: <span class="tag">${safe(ad.status)}</span><br>
-        <small>Ad ID: ${safe(ad.id)}</small><br>
-        <p>${safe(ad.description)}</p>
-        <button onclick="changeAdStatus('${safe(ad.id)}','approved')">Approve</button>
-        <button class="danger" onclick="changeAdStatus('${safe(ad.id)}','rejected')">Reject</button>
-      </div>`).join("");
-  }
-
-  const {data:pays,error:payError}=await db.from("adgo_payments")
-    .select("*").order("created_at",{ascending:false});
-  if(payError){payBox.textContent=payError.message;}
-  else if(!pays?.length){payBox.textContent="No payment requests.";}
-  else{
-    payBox.innerHTML=pays.map(p=>`
-      <div class="item">
-        <strong>Payment: ₹${safe(p.amount)}</strong><br>
-        Method: ${safe(p.payment_method)}<br>
-        Transaction reference: ${safe(p.transaction_reference)}<br>
-        Advertisement ID: ${safe(p.advertisement_id)}<br>
-        Status: <span class="tag">${safe(p.status)}</span><br>
-        <button onclick="changePaymentStatus('${safe(p.id)}','verified')">Mark Verified</button>
-        <button class="danger" onclick="changePaymentStatus('${safe(p.id)}','rejected')">Reject</button>
-      </div>`).join("");
-  }
+ const adsBox=document.getElementById("adminAds"),payBox=document.getElementById("adminPayments");
+ const {data:ads,error:adsError}=await db.from("advertisements").select("*").order("created_at",{ascending:false});
+ if(adsError)adsBox.textContent=adsError.message;
+ else if(!ads?.length)adsBox.textContent="No advertisement requests.";
+ else adsBox.innerHTML=ads.map(ad=>`<div class="item"><strong>${safe(ad.title)}</strong> — ${safe(ad.company_name)}<br>Category: ${safe(ad.category)}<br>Status: <span class="tag">${safe(ad.status)}</span><br><small>Ad ID: ${safe(ad.id)}</small><p>${safe(ad.description)}</p><button onclick="changeAdStatus('${safe(ad.id)}','approved')">Approve</button> <button class="danger" onclick="changeAdStatus('${safe(ad.id)}','rejected')">Reject</button></div>`).join("");
+ const {data:pays,error:payError}=await db.from("adgo_payments").select("*").order("created_at",{ascending:false});
+ if(payError)payBox.textContent=payError.message;
+ else if(!pays?.length)payBox.textContent="No payment requests.";
+ else payBox.innerHTML=pays.map(p=>`<div class="item"><strong>Payment: ₹${safe(p.amount)}</strong><br>Method: ${safe(p.payment_method)}<br>Transaction reference: ${safe(p.transaction_reference)}<br>Advertisement ID: ${safe(p.advertisement_id)}<br>Status: <span class="tag">${safe(p.status)}</span><br><button onclick="changePaymentStatus('${safe(p.id)}','verified')">Mark Verified</button> <button class="danger" onclick="changePaymentStatus('${safe(p.id)}','rejected')">Reject</button></div>`).join("");
 }
-
 async function changeAdStatus(id,status){
-  if(!confirm("Change advertisement status to "+status+"?"))return;
-  const {error}=await db.from("advertisements").update({status}).eq("id",id);
-  if(error){alert(error.message);return;}
-  await loadAdmin();await loadPublicAds();await loadMyAds();
+ if(!confirm("Change advertisement status to "+status+"?"))return;
+ const {error}=await db.from("advertisements").update({status}).eq("id",id);
+ if(error){alert(error.message);return;}
+ await loadAdmin();await loadPublicAds();await loadMyAds();
 }
 async function changePaymentStatus(id,status){
-  if(status==="verified"&&!confirm("Have you checked your actual bank/UPI account and confirmed the money was received?"))return;
-  if(status==="rejected"&&!confirm("Reject this payment request?"))return;
-  const {error}=await db.from("adgo_payments").update({status}).eq("id",id);
-  if(error){alert(error.message);return;}
-  await loadAdmin();
+ if(!confirm(status==="verified"?"Have you checked your actual bank/UPI account and confirmed the money was received?":"Reject this payment request?"))return;
+ const {error}=await db.from("adgo_payments").update({status}).eq("id",id);
+ if(error){alert(error.message);return;}
+ await loadAdmin();
 }
 
 async function start(){
-  await loadPublicAds();
+ await loadPublicAds();
+ db.auth.onAuthStateChange((event,session)=>{
+  if(event==="PASSWORD_RECOVERY"){showResetForm();return;}
+  if(event==="SIGNED_OUT"){
+   currentUser=null;isAdmin=false;
+   document.getElementById("authArea").classList.remove("hidden");
+   document.getElementById("loggedArea").classList.add("hidden");
+   document.getElementById("adminArea").classList.add("hidden");
+   document.getElementById("logoutBtn").classList.add("hidden");
+  }
+  if(event==="SIGNED_IN"&&session?.user&&!recoveryMode)loadAccount(session.user);
+ });
+ const hash=window.location.hash;
+ if(hash.includes("type=recovery")){
   const {data}=await db.auth.getSession();
-  if(data.session?.user)await loadAccount(data.session.user);
-  db.auth.onAuthStateChange((event,session)=>{
-    if(event==="SIGNED_OUT"){
-      currentUser=null;isAdmin=false;
-    }
-    if(event==="SIGNED_IN"&&session?.user){
-      loadAccount(session.user);
-    }
-  });
+  if(data.session)showResetForm();
+ }
+ const {data}=await db.auth.getSession();
+ if(data.session?.user&&!recoveryMode)await loadAccount(data.session.user);
 }
 start();
 </script>
