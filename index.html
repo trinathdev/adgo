@@ -101,34 +101,39 @@ main{padding:14px}
 <h2>AdGo Advertising Plans</h2>
 <p>Choose a promotion plan for your advertisement.</p>
 <div class="grid">
+
 <div class="plan">
 <h3>Local Promotion</h3>
-<div class="price">₹499</div>
+<div class="price">₹199</div>
 <p>7 Days promotion</p>
 <p class="muted">Promote your business to a local audience.</p>
 <button onclick="choosePlan('local')">Choose Plan</button>
 </div>
+
 <div class="plan">
 <h3>India Promotion</h3>
-<div class="price">₹1,299</div>
+<div class="price">₹299</div>
 <p>15 Days promotion</p>
 <p class="muted">Promote your business across India.</p>
 <button onclick="choosePlan('india')">Choose Plan</button>
 </div>
+
 <div class="plan">
 <h3>International Promotion</h3>
-<div class="price">₹2,199</div>
+<div class="price">₹399</div>
 <p>21 Days promotion</p>
 <p class="muted">Promote your business internationally.</p>
 <button onclick="choosePlan('international')">Choose Plan</button>
 </div>
+
 <div class="plan">
 <h3>Featured Advertisement</h3>
-<div class="price">₹2,999</div>
+<div class="price">₹499</div>
 <p>27 Days promotion</p>
 <p class="muted">Premium featured advertising placement.</p>
 <button onclick="choosePlan('featured')">Choose Plan</button>
 </div>
+
 </div>
 </section>
 
@@ -176,10 +181,10 @@ main{padding:14px}
 <label>Advertising Plan</label>
 <select id="planCode" onchange="showPlanPrice()">
 <option value="">Select a plan</option>
-<option value="local">Local Promotion — ₹499 / 7 Days</option>
-<option value="india">India Promotion — ₹1,299 / 15 Days</option>
-<option value="international">International Promotion — ₹2,199 / 21 Days</option>
-<option value="featured">Featured Advertisement — ₹2,999 / 27 Days</option>
+<option value="local">Local Promotion — ₹199 / 7 Days</option>
+<option value="india">India Promotion — ₹299 / 15 Days</option>
+<option value="international">International Promotion — ₹399 / 21 Days</option>
+<option value="featured">Featured Advertisement — ₹499 / 27 Days</option>
 </select>
 <p id="planPriceDisplay" class="muted">Choose a plan to see its price.</p>
 
@@ -224,7 +229,7 @@ main{padding:14px}
 <hr>
 <h3>Submit Payment Details</h3>
 <div class="notice">
-Pay the exact plan amount using the AdGo UPI ID below. After payment, submit your UTR/reference number. Never share your UPI PIN or OTP.
+First select your advertisement below. Pay the exact plan amount using the AdGo UPI ID. After making payment, submit your UTR/reference number. Never share your UPI PIN or OTP.
 </div>
 
 <label>Advertisement</label>
@@ -250,7 +255,7 @@ Pay the exact plan amount using the AdGo UPI ID below. After payment, submit you
 
 <p class="muted" id="upiAmountText"></p>
 <div class="notice">
-Before approving payment, check that the receiver UPI ID is trinath796@ptaxis and the amount is correct. Enter your UPI PIN only inside your UPI app.
+Before paying, check that the receiver UPI ID is trinath796@ptaxis and the amount is correct. Enter your UPI PIN only inside your UPI app.
 </div>
 </div>
 
@@ -301,10 +306,10 @@ const UPI_NAME="AdGo";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 const PLANS={
-local:{name:"Local Promotion",price:499,days:7},
-india:{name:"India Promotion",price:1299,days:15},
-international:{name:"International Promotion",price:2199,days:21},
-featured:{name:"Featured Advertisement",price:2999,days:27}
+local:{name:"Local Promotion",price:199,days:7},
+india:{name:"India Promotion",price:299,days:15},
+international:{name:"International Promotion",price:399,days:21},
+featured:{name:"Featured Advertisement",price:499,days:27}
 };
 
 let currentUser=null;
@@ -333,7 +338,7 @@ function money(n){
 return "₹"+Number(n).toLocaleString("en-IN");
 }
 
-/* UPI PAYMENT - NO QR CODE */
+/* UPI PAYMENT */
 
 function makeUpiLink(amount,title){
 const params=new URLSearchParams({
@@ -354,12 +359,9 @@ area.classList.add("hidden");
 return;
 }
 
-const link=makeUpiLink(amount,title);
-
 document.getElementById("upiIdText").textContent=UPI_ID;
-document.getElementById("upiPayLink").href=link;
-document.getElementById("upiAmountText").textContent=
-"Payment amount: "+money(amount);
+document.getElementById("upiPayLink").href=makeUpiLink(amount,title);
+document.getElementById("upiAmountText").textContent="Payment amount: "+money(amount);
 
 area.classList.remove("hidden");
 }
@@ -380,6 +382,8 @@ document.getElementById("account").scrollIntoView({behavior:"smooth"});
 
 if(!currentUser){
 msg("authMessage","Please log in or create an account to submit your advertisement.");
+}else if(!isAdmin){
+document.getElementById("company").focus();
 }
 }
 
@@ -625,7 +629,7 @@ msg("adMessage","Error: "+error.message);
 return;
 }
 
-msg("adMessage",`Advertisement submitted! Plan: ${plan.name}. Price: ${money(plan.price)}. Please make payment and submit your UTR. Ad ID: ${data.id}`);
+msg("adMessage",`Advertisement submitted! Plan: ${plan.name}. Price: ${money(plan.price)}. Select your advertisement below to make payment. Ad ID: ${data.id}`);
 
 ["company","adTitle","description","imageUrl","videoUrl","websiteUrl"].forEach(id=>{
 document.getElementById(id).value="";
@@ -638,6 +642,8 @@ await loadMyAds();
 
 document.getElementById("paymentAdId").value=data.id;
 await loadPaymentPlan();
+
+document.getElementById("paymentAdId").scrollIntoView({behavior:"smooth",block:"center"});
 }
 
 async function loadMyAds(){
@@ -710,7 +716,7 @@ const {data,error}=await db.from("advertisements")
 .maybeSingle();
 
 if(error||!data){
-msg("paymentPlanInfo","Could not load this advertisement.");
+msg("paymentPlanInfo","Could not load this advertisement: "+(error?.message||"Not found"));
 return;
 }
 
@@ -729,7 +735,7 @@ return;
 const amount=Number(data.plan_price||plan.price);
 
 if(amount!==plan.price){
-msg("paymentPlanInfo","Saved plan amount does not match the official plan price. Contact admin.");
+msg("paymentPlanInfo","Saved plan amount does not match the current official plan price. Contact admin.");
 return;
 }
 
