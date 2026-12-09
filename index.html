@@ -103,6 +103,14 @@ main{padding:14px}
 <div class="grid">
 
 <div class="plan">
+<h3>5 Hours Promotion</h3>
+<div class="price">₹3</div>
+<p>5 Hours promotion</p>
+<p class="muted">Promote your advertisement for five hours.</p>
+<button onclick="choosePlan('five_hour')">Choose Plan</button>
+</div>
+
+<div class="plan">
 <h3>Local Promotion</h3>
 <div class="price">₹199</div>
 <p>7 Days promotion</p>
@@ -181,6 +189,7 @@ main{padding:14px}
 <label>Advertising Plan</label>
 <select id="planCode" onchange="showPlanPrice()">
 <option value="">Select a plan</option>
+<option value="five_hour">5 Hours Promotion — ₹3 / 5 Hours</option>
 <option value="local">Local Promotion — ₹199 / 7 Days</option>
 <option value="india">India Promotion — ₹299 / 15 Days</option>
 <option value="international">International Promotion — ₹399 / 21 Days</option>
@@ -306,10 +315,11 @@ const UPI_NAME="AdGo";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 const PLANS={
-local:{name:"Local Promotion",price:199,days:7},
-india:{name:"India Promotion",price:299,days:15},
-international:{name:"International Promotion",price:399,days:21},
-featured:{name:"Featured Advertisement",price:499,days:27}
+five_hour:{name:"5 Hours Promotion",price:3,hours:5,days:0},
+local:{name:"Local Promotion",price:199,days:7,hours:0},
+india:{name:"India Promotion",price:299,days:15,hours:0},
+international:{name:"International Promotion",price:399,days:21,hours:0},
+featured:{name:"Featured Advertisement",price:499,days:27,hours:0}
 };
 
 let currentUser=null;
@@ -336,6 +346,16 @@ return u.protocol==="https:"||u.protocol==="http:";
 
 function money(n){
 return "₹"+Number(n).toLocaleString("en-IN");
+}
+
+function durationLabel(item){
+if(Number(item?.duration_hours||item?.hours||0)>0){
+return Number(item.duration_hours||item.hours)===1
+?"1 Hour"
+:Number(item.duration_hours||item.hours)+" Hours";
+}
+const days=Number(item?.duration_days??item?.days??0);
+return days===1?"1 Day":days+" Days";
 }
 
 /* UPI PAYMENT */
@@ -390,7 +410,7 @@ document.getElementById("company").focus();
 function showPlanPrice(){
 const code=document.getElementById("planCode").value;
 const p=PLANS[code];
-msg("planPriceDisplay",p?`${p.name}: ${money(p.price)} for ${p.days} days.`:"Choose a plan to see its price.");
+msg("planPriceDisplay",p?`${p.name}: ${money(p.price)} for ${durationLabel(p)}.`:"Choose a plan to see its price.");
 }
 
 function showResetForm(){
@@ -571,7 +591,7 @@ ${ad.image_url&&validUrl(ad.image_url)?`<img src="${safe(ad.image_url)}" alt="${
 <h3>${safe(ad.title)}</h3>
 <strong>${safe(ad.company_name)}</strong>
 <p>${safe(ad.description)}</p>
-${ad.expires_at?`<p class="muted">Promotion ends: ${new Date(ad.expires_at).toLocaleDateString()}</p>`:""}
+${ad.expires_at?`<p class="muted">Promotion ends: ${new Date(ad.expires_at).toLocaleString()}</p>`:""}
 ${ad.website_url&&validUrl(ad.website_url)?`<a href="${safe(ad.website_url)}" target="_blank" rel="noopener noreferrer">Visit Website ↗</a>`:""}
 </div>
 </article>`).join("");
@@ -619,6 +639,7 @@ plan_code:code,
 plan_name:plan.name,
 plan_price:plan.price,
 duration_days:plan.days,
+duration_hours:plan.hours||null,
 status:"pending",
 review_status:"pending",
 payment_status:"pending"
@@ -629,7 +650,7 @@ msg("adMessage","Error: "+error.message);
 return;
 }
 
-msg("adMessage",`Advertisement submitted! Plan: ${plan.name}. Price: ${money(plan.price)}. Select your advertisement below to make payment. Ad ID: ${data.id}`);
+msg("adMessage",`Advertisement submitted! Plan: ${plan.name}. Price: ${money(plan.price)}. Duration: ${durationLabel(plan)}. Select your advertisement below to make payment. Ad ID: ${data.id}`);
 
 ["company","adTitle","description","imageUrl","videoUrl","websiteUrl"].forEach(id=>{
 document.getElementById(id).value="";
@@ -650,7 +671,7 @@ async function loadMyAds(){
 const box=document.getElementById("myAds");
 
 const {data,error}=await db.from("advertisements")
-.select("id,title,status,review_status,payment_status,created_at,plan_code,plan_name,plan_price,duration_days,expires_at")
+.select("id,title,status,review_status,payment_status,created_at,plan_code,plan_name,plan_price,duration_days,duration_hours,expires_at")
 .eq("user_id",currentUser.id)
 .order("created_at",{ascending:false});
 
@@ -668,7 +689,7 @@ return;
 box.innerHTML=data.map(ad=>`
 <div class="item">
 <strong>${safe(ad.title)}</strong><br>
-Plan: ${safe(ad.plan_name||"Not set")} — ${money(ad.plan_price||0)} / ${safe(ad.duration_days||0)} days<br>
+Plan: ${safe(ad.plan_name||"Not set")} — ${money(ad.plan_price||0)} / ${safe(durationLabel(ad))}<br>
 Advertisement Status: <span class="tag">${safe(ad.status)}</span><br>
 Review: ${safe(ad.review_status||"pending")}<br>
 Payment: ${safe(ad.payment_status||"pending")}<br>
@@ -710,7 +731,7 @@ document.getElementById("upiPaymentArea").classList.add("hidden");
 if(!id)return;
 
 const {data,error}=await db.from("advertisements")
-.select("id,title,plan_name,plan_price,duration_days,status,payment_status,plan_code")
+.select("id,title,plan_name,plan_price,duration_days,duration_hours,status,payment_status,plan_code")
 .eq("id",id)
 .eq("user_id",currentUser.id)
 .maybeSingle();
@@ -742,7 +763,7 @@ return;
 amountInput.value=amount;
 
 msg("paymentPlanInfo",
-`${data.title} — ${data.plan_name||plan.name}, ${data.duration_days||plan.days} days. Exact payment: ${money(amount)}.`);
+`${data.title} — ${data.plan_name||plan.name}, ${durationLabel(data)}. Exact payment: ${money(amount)}.`);
 
 renderUpiPayment(amount,data.title);
 }
@@ -840,7 +861,7 @@ adsBox.textContent="No advertisement requests.";
 adsBox.innerHTML=ads.map(ad=>`
 <div class="item">
 <strong>${safe(ad.title)}</strong> — ${safe(ad.company_name)}<br>
-Plan: ${safe(ad.plan_name||"Not set")} — ${money(ad.plan_price||0)} / ${safe(ad.duration_days||0)} days<br>
+Plan: ${safe(ad.plan_name||"Not set")} — ${money(ad.plan_price||0)} / ${safe(durationLabel(ad))}<br>
 Category: ${safe(ad.category)}<br>
 Status: <span class="tag">${safe(ad.status)}</span><br>
 Review: ${safe(ad.review_status||"pending")}<br>
@@ -882,42 +903,8 @@ if(!isAdmin)return alert("Admin access required.");
 
 if(!confirm("Set advertisement review to "+status+"?"))return;
 
-const {data:ad,error:fetchError}=await db.from("advertisements")
-.select("id,payment_status")
-.eq("id",id)
-.single();
-
-if(fetchError){
-alert(fetchError.message);
-return;
-}
-
-const updates={
-review_status:status,
-status:status==="rejected"?"rejected":
-(ad.payment_status==="verified"?"approved":"pending")
-};
-
-if(status==="rejected"){
-updates.expires_at=null;
-}
-
-if(status==="approved"&&ad.payment_status==="verified"){
-const {data:details,error:detailsError}=await db.from("advertisements")
-.select("duration_days")
-.eq("id",id)
-.single();
-
-if(detailsError){
-alert(detailsError.message);
-return;
-}
-
-updates.expires_at=new Date(Date.now()+Number(details.duration_days||7)*86400000).toISOString();
-}
-
 const {error}=await db.from("advertisements")
-.update(updates)
+.update({review_status:status})
 .eq("id",id);
 
 if(error){
@@ -961,45 +948,26 @@ return;
 }
 
 if(status==="verified"){
-const {data:ad,error:adError}=await db.from("advertisements")
-.select("id,review_status,duration_days")
-.eq("id",payment.advertisement_id)
-.single();
-
-if(adError||!ad){
-alert("Payment marked verified, but advertisement update failed: "+(adError?.message||"Advertisement not found"));
-await loadAdmin();
-return;
-}
-
-const updates={payment_status:"verified"};
-
-if(ad.review_status==="approved"){
-updates.status="approved";
-updates.expires_at=new Date(Date.now()+Number(ad.duration_days||7)*86400000).toISOString();
-}
-
 const {error:adUpdateError}=await db.from("advertisements")
-.update(updates)
-.eq("id",ad.id);
+.update({payment_status:"verified"})
+.eq("id",payment.advertisement_id);
 
 if(adUpdateError){
-alert("Payment verified, but advertisement status update failed: "+adUpdateError.message);
+alert("Payment verified, but advertisement update failed: "+adUpdateError.message);
 await loadAdmin();
 return;
 }
 }
 
 if(status==="rejected"){
-const {data:ad}=await db.from("advertisements")
-.select("id")
-.eq("id",payment.advertisement_id)
-.single();
-
-if(ad){
-await db.from("advertisements")
+const {error:adUpdateError}=await db.from("advertisements")
 .update({payment_status:"rejected"})
-.eq("id",ad.id);
+.eq("id",payment.advertisement_id);
+
+if(adUpdateError){
+alert("Payment request rejected, but advertisement update failed: "+adUpdateError.message);
+await loadAdmin();
+return;
 }
 }
 
